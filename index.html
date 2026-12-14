@@ -86,7 +86,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .hero{ position:relative; height:calc(100svh - var(--head)); min-height:560px; max-height:980px; overflow:hidden; background:#D9D9D9; color:#FFFFFF; }
 .hero picture, .hero img{ position:absolute; inset:0; width:100%; height:100%; }
 .hero img{ object-fit:cover; object-position:50% 60%; }
-.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(0,0,0,.54) 50%,rgba(0,0,0,.78) 100%); }
+.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 26%,rgba(0,0,0,.52) 52%,rgba(0,0,0,.72) 100%); } /* 글자 있는 왼쪽 아래만 어둡게 · 사진 위 · 오른쪽은 밝게(화면 검토 #6) */
 .hero .copy{ position:absolute; z-index:1; left:0; right:0; bottom:0; max-width:var(--max); margin:0 auto; padding:0 var(--gut) clamp(36px,6vh,72px); }
 .hero .kicker{ font-family:var(--en); font-stretch:125%; font-size:.76rem; letter-spacing:.26em; text-transform:uppercase; color:#FFFFFF; }
 .hero h1{ margin-top:14px; font-weight:400; color:#FFFFFF; }
@@ -100,7 +100,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .hero .btn.solid{ background:#FFFFFF; color:var(--ink); }
 @media (hover:hover){ .hero .btn:hover{ background:#FFFFFF; color:var(--ink); } .hero .btn.solid:hover{ background:var(--paper); } }
 .hero{ --focus:#FFFFFF; }
-@media (max-width:899.98px){ .hero::after{ background:linear-gradient(180deg,rgba(0,0,0,0) 4%,rgba(0,0,0,.52) 38%,rgba(0,0,0,.78) 100%); } }
+@media (max-width:899.98px){ .hero::after{ background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(0,0,0,.52) 40%,rgba(0,0,0,.78) 100%); } }
 
 /* 소개 */
 .about{ padding:clamp(80px,11vw,150px) 0 clamp(64px,8vw,110px); }
@@ -116,7 +116,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .works{ padding:clamp(72px,9vw,130px) 0 clamp(72px,9vw,120px); background:var(--bg); }
 .works .head{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px; }
 .gal{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(10px,1.4vw,20px); margin-top:clamp(36px,5vw,60px); }
-.gal figure img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r); background:var(--paper); }
+.gal figure img{ width:100%; height:auto; aspect-ratio:3/2; max-height:calc(100svh - var(--head) - 40px); object-fit:cover; border-radius:var(--r); background:var(--paper); } /* 한 장이 한 화면에 다 들어오게(화면 검토 #5) */
 .gal .pair{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(10px,1.4vw,20px); }
 .gal .pair img{ aspect-ratio:4/5; }
 .gal figcaption{ display:flex; gap:12px; margin-top:10px; font-family:var(--en); font-stretch:115%; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--soft); }
@@ -127,8 +127,13 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .recent h3{ font-size:clamp(1.2rem,2vw,1.5rem); font-weight:600; color:var(--ink); }
 .recent .note{ margin-top:8px; font-size:.92rem; color:var(--soft); }
 .rlist{ margin-top:24px; border-top:1px solid var(--ink); }
-.rlist li{ display:grid; grid-template-columns:minmax(0,4.6em) minmax(0,1fr) minmax(0,3.6em); gap:12px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--line); font-size:.98rem; }
-.rlist .rg{ font-size:.86rem; color:var(--soft); }
+.rlist li{ display:grid; grid-template-columns:minmax(0,4.4em) minmax(0,3em) minmax(0,1fr) minmax(0,3em); gap:12px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--line); font-size:.98rem; }
+.rlist .rg{ font-size:.86rem; line-height:1.45; color:var(--soft); }
+@media (max-width:599.98px){
+  .rlist li{ grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"dt rg rg" "nm nm py"; row-gap:2px; column-gap:10px; }
+  .rlist .dt{ grid-area:dt; } .rlist .rg{ grid-area:rg; } .rlist .nm{ grid-area:nm; } .rlist .py{ grid-area:py; }
+}
+.rlist .dt{ font-family:var(--en); font-stretch:105%; font-size:.76rem; letter-spacing:.04em; font-variant-numeric:lining-nums tabular-nums; color:var(--soft); }
 .rlist .nm{ color:var(--ink); }
 .rlist .py{ text-align:right; font-variant-numeric:lining-nums tabular-nums; color:var(--ink); }
 .recent .btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
@@ -227,6 +232,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
   .facts li{ padding-right:16px; }
   .process .shots{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .lgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(20px,3vw,40px); }
+  .lgrid a:last-child:nth-child(odd){ grid-column:1/-1; }
 }
 @media (min-width:900px){
   .quick{ display:none; }
@@ -237,6 +243,8 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
   .trust .grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   .bgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .lgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .lgrid a:last-child:nth-child(odd){ grid-column:auto; }
+  .lgrid a:last-child:nth-child(3n+1){ grid-column:1/-1; }
   .site-foot .row{ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); }
 }
 @media (max-width:1079.98px){
@@ -261,6 +269,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 @media (max-width:379.98px){
   .hero .btns .btn{ padding:0 16px; }
   .snav{ gap:14px; }
+  .hero h1 .en{ font-size:2.3rem; }
   .snav a{ font-size:.86rem; }
 }
 @media print{ .quick, .site-head{ display:none; } .hero{ height:auto; min-height:0; max-height:none; } .hero picture, .hero img{ position:static; } .hero::after{ display:none; } .hero .copy{ position:static; color:var(--ink); } }
@@ -364,18 +373,18 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 
       <div class="recent reveal">
         <h3>최근 블로그 시공 사례 일부</h3>
-        <p class="note">블로그 Portfolio 글 제목에서 지역 · 단지 · 평형만 옮겼어요.</p>
+        <p class="note">블로그 Portfolio 글 중 일부</p>
         <ul class="rlist">
-          <li><span class="rg">강서구</span><span class="nm">방화동 동성아파트</span><span class="py nw">23평</span></li>
-          <li><span class="rg">부천</span><span class="nm">상동 진달래마을 대우푸르지오</span><span class="py nw">49평</span></li>
-          <li><span class="rg">인천</span><span class="nm">서해구 루원시티 루원<wbr />e편한세상하늘채</span><span class="py nw">47평</span></li>
-          <li><span class="rg">부천</span><span class="nm">상동 다정한마을 금강kcc</span><span class="py nw">34평</span></li>
-          <li><span class="rg">부천</span><span class="nm">라일락마을 서해그랑블</span><span class="py nw">49평</span></li>
-          <li><span class="rg">인천</span><span class="nm">부평 <span class="nw">삼산타운 7단지</span></span><span class="py nw">32평</span></li>
-          <li><span class="rg">인천</span><span class="nm">부평구 부개동 <span class="nw">푸른마을 삼부한신</span></span><span class="py nw">49평</span></li>
-          <li><span class="rg">부천</span><span class="nm">소사SK뷰</span><span class="py nw">32평</span></li>
-          <li><span class="rg">광명</span><span class="nm">광명시 철산 <span class="nw">푸르지오 하늘채</span></span><span class="py nw">24평</span></li>
-          <li><span class="rg">인천</span><span class="nm">청라 더샵레이크파크</span><span class="py nw">43평</span></li>
+          <li><span class="dt" lang="en">2026.12</span><span class="rg">강서구</span><span class="nm">방화동 동성아파트</span><span class="py nw">23평</span></li>
+          <li><span class="dt" lang="en">2026.12</span><span class="rg">부천</span><span class="nm">상동 진달래마을 대우푸르지오</span><span class="py nw">49평</span></li>
+          <li><span class="dt" lang="en">2026.12</span><span class="rg">인천</span><span class="nm">서해구 루원시티 루원<wbr />e편한세상하늘채</span><span class="py nw">47평</span></li>
+          <li><span class="dt" lang="en">2026.11</span><span class="rg">부천</span><span class="nm">상동 다정한마을 금강kcc</span><span class="py nw">34평</span></li>
+          <li><span class="dt" lang="en">2026.11</span><span class="rg">부천</span><span class="nm">라일락마을 서해그랑블</span><span class="py nw">49평</span></li>
+          <li><span class="dt" lang="en">2026.09</span><span class="rg">인천</span><span class="nm">부평 <span class="nw">삼산타운 7단지</span></span><span class="py nw">32평</span></li>
+          <li><span class="dt" lang="en">2026.09</span><span class="rg">인천</span><span class="nm">부평구 부개동 <span class="nw">푸른마을 삼부한신</span></span><span class="py nw">49평</span></li>
+          <li><span class="dt" lang="en">2026.09</span><span class="rg">부천</span><span class="nm">소사SK뷰</span><span class="py nw">32평</span></li>
+          <li><span class="dt" lang="en">2026.08</span><span class="rg">광명</span><span class="nm">광명시 철산 <span class="nw">푸르지오 하늘채</span></span><span class="py nw">24평</span></li>
+          <li><span class="dt" lang="en">2026.07</span><span class="rg">인천</span><span class="nm">청라 더샵레이크파크</span><span class="py nw">43평</span></li>
         </ul>
         <div class="btns">
           <a class="btn solid" href="https://blog.naver.com/decokys" target="_blank" rel="noopener">블로그에서 전체 보기</a>
@@ -402,7 +411,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
           <p class="end">이 모든 과정을 디자인부터 시공까지 한 팀이 전담합니다.<br />외주 없이 끝까지, 우리가 함께합니다.</p>
         </div>
         <div class="shots">
-          <figure class="reveal"><img src="dc-p1.webp" alt="천장 작업 중인 철거 · 목공 현장과 레이저 수평기" width="1440" height="960" loading="lazy" decoding="async" /><figcaption>현장</figcaption></figure>
+          <figure class="reveal"><img src="dc-p1.webp" alt="천장 작업 중인 현장과 창가 작업대, 레이저 수평기" width="1440" height="960" loading="lazy" decoding="async" /><figcaption>현장</figcaption></figure>
           <figure class="reveal"><img src="dc-p2.webp" alt="우드 벽 앞에 길이별로 세워 둔 목재" width="1440" height="960" loading="lazy" decoding="async" /><figcaption>자재</figcaption></figure>
         </div>
       </div>
@@ -486,7 +495,8 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
         <a href="https://ohou.se/experts/myhome/12504224" target="_blank" rel="noopener"><span><span class="t">오늘의 집 : 생생한 고객님 후기</span><span class="s" lang="en">Ohouse</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a href="https://www.instagram.com/design_decocross/" target="_blank" rel="noopener"><span><span class="t">인스타그램</span><span class="s" lang="en"><span class="nw">@design_decocross</span></span></span><span class="ar" aria-hidden="true">→</span></a>
         <a href="https://www.youtube.com/@DECOCROSS/shorts" target="_blank" rel="noopener"><span><span class="t">유튜브</span><span class="s" lang="en">@DECOCROSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-        <a href="https://naver.me/GNv63As4" target="_blank" rel="noopener"><span><span class="t">오시는 길</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a href="https://naver.me/GNv63As4" target="_blank" rel="noopener"><span><span class="t">오시는 길 · 상동점</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a href="https://naver.me/5D8vnb7i" target="_blank" rel="noopener"><span><span class="t">오시는 길 · 계양점</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -502,7 +512,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
           <h3 id="b1-h"><small lang="en">Bucheon</small>부천 상동점</h3>
           <dl>
             <div><dt>주소</dt><dd>경기 부천시 원미구 <span class="nw">상동로117번길 31</span> 대림타운 <span class="nw">3층 305호</span></dd></div>
-            <div><dt>찾아가는 길</dt><dd><p>상동역 6번 출구에서 <span class="nw">도보 3분</span>, 석천초등학교에서 <span class="nw">도보 5분</span></p><p class="sub">부천 상동역 6번출구 하차 (부천시 선거 관리 위원회 맞은 편) 대림타운 상가 3층 위치해있습니다</p><p class="sub">네이버 내비게이션에 <span class="nw">'데코크로스디자인'</span> 을 검색하시면 더욱더 편리하게 이용이 가능합니다.</p><p class="sub">(T맵이나 카카오내비도 이용가능합니다!)</p></dd></div>
+            <div><dt>찾아가는 길</dt><dd><p>상동역 6번 출구에서 <span class="nw">도보 3분</span>, 석천초등학교에서 <span class="nw">도보 5분</span></p><p class="sub">부천 상동역 6번출구 하차 <span class="nw">(부천시 선거</span> 관리 위원회 <span class="nw">맞은 편)</span> 대림타운 상가 3층 위치해있습니다</p><p class="sub">네이버 내비게이션에 <span class="nw">'데코크로스디자인'</span> 을 검색하시면 더욱더 편리하게 이용이 가능합니다.</p><p class="sub"><span class="nw">(T맵이나</span> 카카오내비도 <span class="nw">이용가능합니다!)</span></p></dd></div>
             <div><dt>영업시간</dt><dd><p><span class="nw">09:00</span> 영업 시작</p><p class="sub">휴무일 <span class="nw">12/25 성탄절,</span> <span class="nw">01/01 새해 첫날</span></p></dd></div>
             <div><dt>전화</dt><dd><a href="tel:050713714333" class="nw">0507-1371-4333</a></dd></div>
           </dl>
@@ -523,6 +533,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
           <iframe class="map" title="인천 계양점 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EC%A3%BC%EB%B6%80%ED%86%A0%EB%A1%9C%20361&amp;z=17&amp;output=embed"></iframe>
           <div class="btns">
             <a class="btn solid" href="tel:050714154334">계양점 전화</a>
+            <a class="btn" href="https://naver.me/5D8vnb7i" target="_blank" rel="noopener">네이버 지도</a>
           </div>
         </article>
       </div>
