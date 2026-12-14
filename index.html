@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"HomeAndConstructionBusiness","name":"데코크로스디자인 부천 상동점","alternateName":"DECO x design","url":"https://decocross-sample.lgt3232.workers.dev/","image":"https://decocross-sample.lgt3232.workers.dev/og-dc.jpg","telephone":"+82-507-1371-4333","address":{"@type":"PostalAddress","streetAddress":"상동로117번길 31 대림타운 3층 305호","addressLocality":"부천시 원미구","addressRegion":"경기","addressCountry":"KR"},"sameAs":["https://blog.naver.com/decokys","https://www.instagram.com/design_decocross/","https://www.youtube.com/@DECOCROSS","https://ohou.se/experts/myhome/12504224"]},
-{"@type":"HomeAndConstructionBusiness","name":"데코크로스디자인 인천 계양점","alternateName":"DECO x design","url":"https://decocross-sample.lgt3232.workers.dev/","telephone":"+82-507-1415-4334","address":{"@type":"PostalAddress","streetAddress":"주부토로 361 B동","addressLocality":"계양구","addressRegion":"인천","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"}]}
+{"@type":"HomeAndConstructionBusiness","name":"데코크로스디자인 인천 계양점","alternateName":"DECO x design","url":"https://decocross-sample.lgt3232.workers.dev/","telephone":"+82-507-1415-4334","address":{"@type":"PostalAddress","streetAddress":"주부토로 361 b동","addressLocality":"계양구","addressRegion":"인천","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"}]}
 ]}
 </script>
 <style>
@@ -100,7 +100,8 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .hero .btn.solid{ background:#FFFFFF; color:var(--ink); }
 @media (hover:hover){ .hero .btn:hover{ background:#FFFFFF; color:var(--ink); } .hero .btn.solid:hover{ background:var(--paper); } }
 .hero{ --focus:#FFFFFF; }
-@media (max-width:899.98px){ .hero::after{ background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(0,0,0,.52) 40%,rgba(0,0,0,.78) 100%); } }
+@media (min-width:900px) and (max-height:820px){ .hero::after{ background:linear-gradient(90deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 12%,rgba(0,0,0,.54) 40%,rgba(0,0,0,.74) 100%); } } /* 낮은 노트북 화면은 글자가 위로 올라옴(코드 #2) */
+@media (max-width:899.98px){ .hero::after{ background:linear-gradient(180deg,rgba(0,0,0,0) 6%,rgba(0,0,0,.54) 34%,rgba(0,0,0,.78) 100%); } }
 
 /* 소개 */
 .about{ padding:clamp(80px,11vw,150px) 0 clamp(64px,8vw,110px); }
@@ -116,7 +117,8 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
 .works{ padding:clamp(72px,9vw,130px) 0 clamp(72px,9vw,120px); background:var(--bg); }
 .works .head{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px; }
 .gal{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(10px,1.4vw,20px); margin-top:clamp(36px,5vw,60px); }
-.gal figure img{ width:100%; height:auto; aspect-ratio:3/2; max-height:calc(100svh - var(--head) - 40px); object-fit:cover; border-radius:var(--r); background:var(--paper); } /* 한 장이 한 화면에 다 들어오게(화면 검토 #5) */
+.gal figure img{ width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:var(--r); background:var(--paper); }
+.gal > figure img{ max-height:calc(100svh - var(--head) - 40px); } /* 화면 폭 한 장만 한 화면에 들어오게(화면 #5 · 코드 #1: 4:5 묶음엔 안 걺) */
 .gal .pair{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(10px,1.4vw,20px); }
 .gal .pair img{ aspect-ratio:4/5; }
 .gal figcaption{ display:flex; gap:12px; margin-top:10px; font-family:var(--en); font-stretch:115%; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--soft); }
@@ -495,7 +497,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
         <a href="https://ohou.se/experts/myhome/12504224" target="_blank" rel="noopener"><span><span class="t">오늘의 집 : 생생한 고객님 후기</span><span class="s" lang="en">Ohouse</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a href="https://www.instagram.com/design_decocross/" target="_blank" rel="noopener"><span><span class="t">인스타그램</span><span class="s" lang="en"><span class="nw">@design_decocross</span></span></span><span class="ar" aria-hidden="true">→</span></a>
         <a href="https://www.youtube.com/@DECOCROSS/shorts" target="_blank" rel="noopener"><span><span class="t">유튜브</span><span class="s" lang="en">@DECOCROSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-        <a href="https://naver.me/GNv63As4" target="_blank" rel="noopener"><span><span class="t">오시는 길 · 상동점</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
+        <a href="https://map.naver.com/p/entry/place/1162082544" target="_blank" rel="noopener"><span><span class="t">오시는 길 · 상동점</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a href="https://naver.me/5D8vnb7i" target="_blank" rel="noopener"><span><span class="t">오시는 길 · 계양점</span><span class="s" lang="en">Naver Map</span></span><span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -519,7 +521,7 @@ h2.h{ margin-top:18px; font-family:var(--ko); font-weight:600; font-size:clamp(1
           <iframe class="map" title="부천 상동점 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%EB%B6%80%EC%B2%9C%20%EC%83%81%EB%8F%99%EB%A1%9C117%EB%B2%88%EA%B8%B8%2031%20%EB%8C%80%EB%A6%BC%ED%83%80%EC%9A%B4&amp;z=17&amp;output=embed"></iframe>
           <div class="btns">
             <a class="btn solid" href="tel:050713714333">상동점 전화</a>
-            <a class="btn" href="https://pcmap.place.naver.com/place/1162082544/home" target="_blank" rel="noopener">네이버 플레이스</a>
+            <a class="btn" href="https://map.naver.com/p/entry/place/1162082544" target="_blank" rel="noopener">네이버 플레이스</a>
           </div>
         </article>
         <article class="branch reveal" aria-labelledby="b2-h">
